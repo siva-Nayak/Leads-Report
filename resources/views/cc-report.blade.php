@@ -235,33 +235,12 @@
             appearance: none;
         }
 
+        .count-input:disabled {
+            display: none;
+        }
+
         .muted-zero {
             color: #6b7280;
-        }
-
-        .metric-cell {
-            position: relative;
-        }
-
-        .status-badge {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: calc(100% - 12px);
-            min-height: 38px;
-            margin: 0 auto;
-            color: #111827;
-            font-size: 14px;
-            font-weight: 800;
-            text-align: center;
-        }
-
-        .is-off-duty .count-input {
-            display: none;
-        }
-
-        .is-off-duty .status-badge {
-            display: flex;
         }
 
         @media (max-width: 768px) {
@@ -337,7 +316,7 @@
                                     @php
                                         $agentStatus = $agentStatuses[$agents[$valueIndex]] ?? 'Present';
                                     @endphp
-                                    <td class="metric-cell {{ $agentStatus !== 'Present' ? 'is-off-duty' : '' }}" data-agent-index="{{ $valueIndex }}">
+                                    <td class="metric-cell" data-agent-index="{{ $valueIndex }}">
                                         <input
                                             class="count-input {{ $value == 0 ? 'muted-zero' : '' }}"
                                             type="number"
@@ -347,7 +326,6 @@
                                             aria-label="{{ $row['description'] }} for {{ $agents[$valueIndex] }}"
                                             @disabled($agentStatus !== 'Present')
                                         >
-                                        <span class="status-badge" data-status-label>{{ $agentStatus }}</span>
                                     </td>
                                 @endforeach
                             </tr>
@@ -364,17 +342,11 @@
 
             cells.forEach((cell) => {
                 const input = cell.querySelector('.count-input');
-                const label = cell.querySelector('[data-status-label]');
-
-                cell.classList.toggle('is-off-duty', status !== 'Present');
-
                 if (status !== 'Present') {
                     input.disabled = true;
                     input.required = false;
-                    label.textContent = status;
                 } else {
                     input.disabled = false;
-                    label.textContent = '';
                 }
             });
         }

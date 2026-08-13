@@ -4,48 +4,39 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/leads-report', function () {
     $reportDate = 'June - 18';
+
     $rows = [
         [
             's_no' => 4,
             'cs_executive' => 'Anitha',
-            'total_calls_made' => 24,
-            'connected_calls' => 20,
-            'leads_generated' => 4,
-            'leads_converted' => 4,
-            'treadmill_orders' => 4,
+            'total_calls_made' => 0,
+            'connected_calls' => 0,
+            'leads_generated' => 0,
+            'leads_converted' => 0,
+            'treadmill_orders' => 0,
             'elliptical_orders' => 0,
             'massager_orders' => 0,
             'Accessories_orders' => 0,
-            'total_orders' => 4,
-            'orders_revenue' => 66515,
+            'total_orders' => 0,
+            'orders_revenue' => 0,
         ],
         [
             's_no' => 2,
-            'cs_executive' => 'Rizwana',
-            'total_calls_made' => 23,
-            'connected_calls' => 17,
-            'leads_generated' => 3,
-            'leads_converted' => 3,
-            'treadmill_orders' => 3,
+            'cs_executive' => 'Rekha',
+            'total_calls_made' => 0,
+            'connected_calls' => 0,
+            'leads_generated' => 0,
+            'leads_converted' => 0,
+            'treadmill_orders' => 0,
             'elliptical_orders' => 0,
             'massager_orders' => 0,
             'Accessories_orders' => 0,
-            'total_orders' => 3,
-            'orders_revenue' => 90481,
+            'total_orders' => 0,
+            'orders_revenue' => 0,
         ],
     ];
 
-    $total = leadsReportTotals($rows);
-
-    return view()->file(
-        resource_path('views/leadsreport.blade.php/leads.report.blade.php'),
-        compact('reportDate', 'rows', 'total')
-    );
-})->name('leads.report');
-
-function leadsReportTotals(array $rows): array
-{
-    return [
+    $total = [
         'total_calls_made' => collect($rows)->sum('total_calls_made'),
         'connected_calls' => collect($rows)->sum('connected_calls'),
         'leads_generated' => collect($rows)->sum('leads_generated'),
@@ -57,4 +48,9 @@ function leadsReportTotals(array $rows): array
         'total_orders' => collect($rows)->sum('total_orders'),
         'orders_revenue' => collect($rows)->sum('orders_revenue'),
     ];
-}
+
+    return view()->file(
+        resource_path('views/leadsreport.blade.php/leads.report.blade.php'),
+        compact('reportDate', 'rows', 'total')
+    );
+})->name('leads.report');

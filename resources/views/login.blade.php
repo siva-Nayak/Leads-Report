@@ -1,33 +1,38 @@
-<x-layouts.app title="Login" auth="true">
-    <div class="auth-panel">
-        <div class="app-heading">
-            <div class="app-logo">CV</div>
-            <div class="app-title">Consumer Voice</div>
-            <div class="app-subtitle">Complaint & Review Management System</div>
+<div class="login-wrapper" style="max-width:400px;margin:60px auto;">
+    <h2>Login</h2>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul style="margin:0;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('login.submit') }}">
+        @csrf
+
+        <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" name="email" id="email" class="form-control"
+                   value="{{ old('email') }}" required autofocus>
         </div>
 
-        <div class="auth-card">
-            <div class="auth-intro">
-                <h1>Login</h1>
-                <div class="muted">Enter your email ID and password to continue.</div>
-            </div>
-
-            @if($errors->any())
-                <div class="alert error" style="margin-top: 14px;">{{ $errors->first() }}</div>
-            @endif
-
-            <form method="POST" action="{{ route('login.submit') }}">
-                @csrf
-                <label>Email ID
-                    <input type="email" name="email" value="{{ old('email') }}" required autofocus>
-                </label>
-                <label>Password
-                    <input type="password" name="password" required>
-                </label>
-                <div class="actions">
-                    <button type="submit">Login</button>
-                </div>
-            </form>
+        <div class="form-group" style="margin-top:15px;">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" class="form-control" required>
         </div>
-    </div>
-</x-layouts.app>
+
+        <div class="form-group" style="margin-top:10px;">
+            <label>
+                <input type="checkbox" name="remember"> Remember me
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top:15px;">
+            Log In
+        </button>
+    </form>
+</div>

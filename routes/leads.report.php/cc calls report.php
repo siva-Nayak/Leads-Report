@@ -15,11 +15,12 @@ Route::get('/cc-calls-report', function () {
         'Tripti',
         'Rekha',
         'Durga',
-        'Anjali',
-
         'Kafeel',
-        'Kiran',
-        'Sravani',
+        'Anjali',
+        'sravani',
+
+        'Hari',
+        'Rizwana',
     ];
 
     $agentStatuses = [
@@ -30,11 +31,13 @@ Route::get('/cc-calls-report', function () {
         'Tripti' => 'Present',
         'Rekha' => 'Present',
         'Durga' => 'Present',
-        'Anjali' => 'Present',
-
         'Kafeel' => 'Present',
-        'Kiran' => 'Present',
+        'Anjali' => 'Present',
         'Sravani' => 'Present',
+
+        'Hari' => 'Present',
+        'Rizwana' => 'Present',
+
     ];
 
     $rows = [
@@ -42,31 +45,31 @@ Route::get('/cc-calls-report', function () {
             'description' => 'Total Calls Done',
             'icon' => 'phone',
             'color' => 'blue',
-            'values' => [227, 190, 91, 166, 122, 136, 116, 178, 0, 0, 0, 0],
+            'values' => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         ],
         [
             'description' => 'Total Calls Answered',
             'icon' => 'answer',
             'color' => 'green',
-            'values' => [122, 77, 63, 70, 84, 70, 70, 85, 0, 0, 0, 0],
+            'values' => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         ],
         [
             'description' => 'Total Installation Request',
             'icon' => 'tools',
             'color' => 'orange',
-            'values' => [1, 0, 0, 2, 1, 0, 4, 2, 0, 0, 0, 0],
+            'values' => [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
         ],
         [
             'description' => 'Total Issues Reported',
             'icon' => 'warning',
             'color' => 'red',
-            'values' => [2, 1, 0, 1, 2, 3, 2, 0, 0, 0, 0, 0],
+            'values' => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         ],
         [
             'description' => 'Total Reviews Collected',
             'icon' => 'star',
             'color' => 'purple',
-            'values' => [3, 3, 3, 4, 4, 4, 3, 3, 0, 0, 0, 0],
+            'values' => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
         ],
     ];
 
